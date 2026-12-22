@@ -2,12 +2,12 @@ const config = require('./src/config');
 
 module.exports = {
   siteMetadata: {
-    title: 'Keletso | Social Net Epi',
+    title: 'Keletso Makofane, PhD',
     description:
-      'Keletso Makofane is a social epidemiologist interested in causal inference, social networks, and HIV research',
+      'Keletso Makofane, PhD, is a social network epidemiologist who develops methods in biostatistics and causal inference for studies of population health. He is the founder of Ctrl+F.',
     siteUrl: 'https://keletsomakofane.com', // No trailing slash allowed!
     image: '/og.png', // Path to your image you placed in the 'static' folder
-    twitterUsername: '@bchiang7',
+    twitterUsername: '@klts0',
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
@@ -20,14 +20,14 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: 'KeletsoMakofane',
-        short_name: 'KeletsoMakofane',
+        name: 'Keletso Makofane, PhD',
+        short_name: 'Keletso Makofane',
         start_url: '/',
         background_color: config.colors.darkNavy,
         theme_color: config.colors.navy,
         display: 'minimal-ui',
         icon: 'src/images/logo.png',
-        include_favicon: false,
+        include_favicon: true,
       },
     },
     `gatsby-plugin-offline`,

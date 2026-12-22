@@ -8,7 +8,7 @@ import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
 const StyledJobsSection = styled.section`
-  max-width: 700px;
+  max-width: 820px;
 
   .inner {
     display: flex;
@@ -73,11 +73,13 @@ const StyledTabButton = styled.button`
   width: 100%;
   height: var(--tab-height);
   padding: 0 20px 2px;
-  border-left: 2px solid var(--lightest-navy);
+  border-left: 1px solid var(--hairline);
   background-color: transparent;
-  color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--slate)')};
-  font-family: var(--font-mono);
-  font-size: var(--fz-xs);
+  color: ${({ isActive }) => (isActive ? 'var(--ink)' : 'var(--muted)')};
+  font-family: var(--font-sans);
+  font-size: var(--fz-sm);
+  font-weight: ${({ isActive }) => (isActive ? 400 : 300)};
+  letter-spacing: 0.02em;
   text-align: left;
   white-space: nowrap;
 
@@ -89,13 +91,14 @@ const StyledTabButton = styled.button`
     min-width: 120px;
     padding: 0 15px;
     border-left: 0;
-    border-bottom: 2px solid var(--lightest-navy);
+    border-bottom: 1px solid var(--hairline);
     text-align: center;
   }
 
   &:hover,
   &:focus {
-    background-color: var(--light-navy);
+    color: var(--ink);
+    background-color: transparent;
   }
 `;
 
@@ -104,10 +107,10 @@ const StyledHighlight = styled.div`
   top: 0;
   left: 0;
   z-index: 10;
-  width: 2px;
+  width: 1px;
   height: var(--tab-height);
-  border-radius: var(--border-radius);
-  background: var(--green);
+  border-radius: 0;
+  background: var(--ink);
   transform: translateY(calc(${({ activeTabId }) => activeTabId} * var(--tab-height)));
   transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
   transition-delay: 0.1s;
@@ -117,7 +120,7 @@ const StyledHighlight = styled.div`
     bottom: 0;
     width: 100%;
     max-width: var(--tab-width);
-    height: 2px;
+    height: 1px;
     margin-left: 50px;
     transform: translateX(calc(${({ activeTabId }) => activeTabId} * var(--tab-width)));
   }
@@ -129,7 +132,7 @@ const StyledHighlight = styled.div`
 const StyledTabPanels = styled.div`
   position: relative;
   width: 100%;
-  margin-left: 20px;
+  margin-left: 40px;
 
   @media (max-width: 600px) {
     margin-left: 0;
@@ -146,21 +149,22 @@ const StyledTabPanel = styled.div`
   }
 
   h3 {
-    margin-bottom: 2px;
+    margin-bottom: 6px;
     font-size: var(--fz-xxl);
-    font-weight: 500;
-    line-height: 1.3;
+    font-weight: 300;
+    line-height: 1.35;
 
     .company {
-      color: var(--green);
+      color: var(--muted);
     }
   }
 
   .range {
-    margin-bottom: 25px;
-    color: var(--light-slate);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fz-sm);
+    letter-spacing: 0.02em;
   }
 `;
 
@@ -244,7 +248,7 @@ const Jobs = () => {
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
-      <h2 className="numbered-heading">Where I’ve Worked</h2>
+      <h2 className="numbered-heading">Where I’ve worked</h2>
 
       <div className="inner">
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
@@ -287,7 +291,7 @@ const Jobs = () => {
                     <h3>
                       <span>{title}</span>
                       <span className="company">
-                        &nbsp;@&nbsp;
+                        &nbsp;&middot;&nbsp;
                         <a href={url} className="inline-link">
                           {company}
                         </a>

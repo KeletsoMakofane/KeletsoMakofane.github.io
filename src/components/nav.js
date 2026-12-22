@@ -17,7 +17,7 @@ const StyledHeader = styled.header`
   padding: 0px 50px;
   width: 100%;
   height: var(--nav-height);
-  background-color: rgba(0, 0, 0, 0);
+  background-color: rgba(247, 246, 243, 0);
   filter: none !important;
   pointer-events: auto !important;
   user-select: auto !important;
@@ -38,8 +38,8 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(0, 0, 0, 0.0.5);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        background-color: rgba(247, 246, 243, 0.86);
+        box-shadow: 0 1px 0 var(--hairline);
       `};
 
     ${props =>
@@ -48,7 +48,7 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(calc(var(--nav-scroll-height) * -1));
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        box-shadow: none;
       `};
   }
 `;
@@ -57,8 +57,8 @@ const StyledNav = styled.nav`
   ${({ theme }) => theme.mixins.flexBetween};
   position: relative;
   width: 100%;
-  color: var(--lightest-slate);
-  font-family: var(--font-mono);
+  color: var(--ink);
+  font-family: var(--font-sans);
   counter-reset: item 0;
   z-index: 12;
 
@@ -66,19 +66,16 @@ const StyledNav = styled.nav`
     ${({ theme }) => theme.mixins.flexCenter};
 
     a {
-      color: var(--green);
-      width: 42px;
-      height: 42px;
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
 
       &:hover,
       &:focus {
-        svg {
-          fill: var(--green-tint);
-        }
+        opacity: 0.6;
       }
 
       svg {
-        fill: none;
         transition: var(--transition);
         user-select: none;
       }
@@ -104,17 +101,16 @@ const StyledLinks = styled.div`
       margin: 0 5px;
       position: relative;
       counter-increment: item 1;
-      font-size: var(--fz-xs);
+      font-size: var(--fz-sm);
+      letter-spacing: 0.03em;
 
       a {
-        padding: 10px;
+        padding: 10px 14px;
+        color: var(--muted);
 
-        &:before {
-          content: '0' counter(item) '.';
-          margin-right: 5px;
-          color: var(--green);
-          font-size: var(--fz-xxs);
-          text-align: right;
+        &:hover,
+        &:focus {
+          color: var(--ink);
         }
       }
     }
@@ -122,8 +118,8 @@ const StyledLinks = styled.div`
 
   .resume-button {
     ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
-    font-size: var(--fz-xs);
+    margin-left: 22px;
+    font-size: var(--fz-sm);
   }
 `;
 
@@ -174,7 +170,7 @@ const Nav = ({ isHome }) => {
 
   const ResumeLink = (
     <a className="resume-button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-      My resume
+      CV
     </a>
   );
 

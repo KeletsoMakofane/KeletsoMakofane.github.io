@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { StaticImage } from 'gatsby-plugin-image';
 import styled from 'styled-components';
-import { email } from '@config';
 import { navDelay, loaderDelay } from '@utils';
 import { usePrefersReducedMotion } from '@hooks';
 
@@ -10,38 +10,86 @@ const StyledHeroSection = styled.section`
   flex-direction: column;
   align-items: center;
   min-height: 100vh;
-  padding: 0;
+  padding: calc(var(--nav-height) + 40px) 0 80px;
+  text-align: center;
 
-  @media (max-width: 480px) and (min-height: 700px) {
-    padding-bottom: 10vh;
+  .name {
+    margin: 56px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5.6vw, 60px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--ink);
   }
 
-  h1 {
-    margin: 0 0 30px 4px;
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
-    font-weight: 400;
+  .nw {
+    white-space: nowrap;
+  }
 
-    @media (max-width: 480px) {
-      margin: 0 0 20px 2px;
+  .title-line {
+    margin: 26px auto 0;
+    max-width: none;
+    color: var(--muted);
+    font-size: clamp(15px, 1.5vw, 18px);
+    letter-spacing: 0.02em;
+
+    a {
+      ${({ theme }) => theme.mixins.inlineLink};
+      color: var(--muted);
     }
   }
+`;
 
-  h3 {
-    margin-top: 10px;
-    color: var(--slate);
-    line-height: 0.9;
+const StyledPortrait = styled.div`
+  position: relative;
+  width: clamp(190px, 24vw, 250px);
+  aspect-ratio: 1;
+
+  .photo {
+    position: absolute;
+    inset: 11%;
+    border-radius: 50%;
+    overflow: hidden;
+    isolation: isolate;
   }
 
-  p {
+  .photo img {
+    filter: grayscale(100%);
   }
 
-  .email-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+  svg.ring {
+    position: absolute;
+    inset: -2%;
+    width: 104%;
+    height: 104%;
+    overflow: visible;
+    pointer-events: none;
   }
 `;
+
+// The portrait sits on the network: a hairline ring, the magenta node on the ring,
+// and one line running out to a place (a hollow square).
+const Portrait = () => (
+  <StyledPortrait>
+    <div className="photo">
+      <StaticImage
+        src="../../images/portrait.jpg"
+        width={500}
+        quality={92}
+        formats={['AUTO', 'WEBP', 'AVIF']}
+        alt="Keletso Makofane"
+        loading="eager"
+      />
+    </div>
+    <svg className="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="#17171a" strokeWidth="0.8" />
+      <path d="M162 38 L228 22" stroke="#cfccc6" strokeWidth="1" />
+      <rect x="228" y="16" width="12" height="12" fill="none" stroke="#17171a" strokeWidth="1.2" />
+      <circle cx="162.2" cy="37.8" r="5.5" fill="#e6318a" />
+    </svg>
+  </StyledPortrait>
+);
 
 const Hero = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -56,27 +104,22 @@ const Hero = () => {
     return () => clearTimeout(timeout);
   }, []);
 
-  const one = <h1>...</h1>;
-  const two = <h2 className="big-heading"><center>Keletso Makofane, MPH, PhD.</center></h2>;
-  const three = <h3 className="big-heading">....</h3>;
-  const four = (
-    <div>
-    <p>Social Network Epidemiologist</p>
-        </div>
+  const one = <Portrait />;
+  const two = (
+    <h1 className="name">
+      Keletso <span className="nw">Makofane, PhD<span className="node-dot" /></span>
+    </h1>
   );
-  const five = (
-    <a href={`mailto:${email}`} className="email-link">
-      Contact Me
-    </a>
+  const three = (
+    <p className="title-line">
+      <span className="nw">Social network epidemiologist</span> &middot;{' '}
+      <span className="nw">
+        Founder, <a href="https://controlf.consulting">Ctrl+F</a>
+      </span>
+    </p>
   );
 
-  const six = (
-      <div>
-        <center>Co-founder, Ctrl+F</center>
-      </div>
-  )
-
-  const items = [ two, four, six];
+  const items = [one, two, three];
 
   return (
     <StyledHeroSection>
@@ -91,7 +134,7 @@ const Hero = () => {
           {isMounted &&
             items.map((item, i) => (
               <CSSTransition key={i} classNames="fadeup" timeout={loaderDelay}>
-                <div style={{ transitionDelay: `${i + 1}00ms` }}>{item}</div>
+                <div style={{ transitionDelay: `${i + 1}50ms` }}>{item}</div>
               </CSSTransition>
             ))}
         </TransitionGroup>

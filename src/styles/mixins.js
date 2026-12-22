@@ -6,12 +6,14 @@ const button = css`
   border: 1px solid var(--green);
   border-radius: var(--border-radius);
   font-size: var(--fz-xs);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.02em;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
   transition: var(--transition);
-  padding: 1.25rem 1.75rem;
+  padding: 1.1rem 1.9rem;
 
   &:hover,
   &:focus,
@@ -53,35 +55,18 @@ const mixins = {
   `,
 
   inlineLink: css`
-    display: inline-block;
+    display: inline;
     text-decoration: none;
-    text-decoration-skip-ink: auto;
     position: relative;
     transition: var(--transition);
-    color: var(--green);
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline-strong);
     &:hover,
     &:focus,
     &:active {
-      color: var(--green);
+      color: var(--ink);
+      border-bottom-color: var(--ink);
       outline: 0;
-      &:after {
-        width: 100%;
-      }
-      & > * {
-        color: var(--green) !important;
-        transition: var(--transition);
-      }
-    }
-    &:after {
-      content: '';
-      display: block;
-      width: 0;
-      height: 1px;
-      position: relative;
-      bottom: 0.37em;
-      background-color: var(--green);
-      transition: var(--transition);
-      opacity: 0.5;
     }
   `,
 
@@ -94,7 +79,9 @@ const mixins = {
     border-radius: var(--border-radius);
     padding: 0.75rem 1rem;
     font-size: var(--fz-xs);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.02em;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
@@ -115,9 +102,11 @@ const mixins = {
     background-color: transparent;
     border: 1px solid var(--green);
     border-radius: var(--border-radius);
-    padding: 1.25rem 1.75rem;
+    padding: 1.1rem 1.9rem;
     font-size: var(--fz-sm);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.02em;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
@@ -134,12 +123,12 @@ const mixins = {
   `,
 
   boxShadow: css`
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    box-shadow: none;
     transition: var(--transition);
 
     &:hover,
     &:focus {
-      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      box-shadow: none;
     }
   `,
 
@@ -153,7 +142,11 @@ const mixins = {
       padding-left: 30px;
       margin-bottom: 10px;
       &:before {
-        content: '▹';
+        content: '';
+        top: 0.85em;
+        width: 10px;
+        height: 1px;
+        background-color: var(--ink);
         position: absolute;
         left: 0;
         color: var(--green);

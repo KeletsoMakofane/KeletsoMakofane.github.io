@@ -20,19 +20,19 @@ const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background-color: var(--lightest-navy);
-    color: var(--lightest-slate);
+    background-color: var(--hairline);
+    color: var(--ink);
   }
 
   :focus {
-    outline: 2px dashed var(--green);
+    outline: 1px solid var(--ink);
     outline-offset: 3px;
   }
 
   /* Scrollbar Styles */
   html {
     scrollbar-width: thin;
-    scrollbar-color: var(--dark-slate) var(--navy);
+    scrollbar-color: var(--hairline-strong) var(--ground);
   }
   body::-webkit-scrollbar {
     width: 12px;
@@ -41,8 +41,8 @@ const GlobalStyle = createGlobalStyle`
     background: var(--navy);
   }
   body::-webkit-scrollbar-thumb {
-    background-color: var(--dark-slate);
-    border: 3px solid var(--navy);
+    background-color: var(--hairline-strong);
+    border: 3px solid var(--ground);
     border-radius: 10px;
   }
 
@@ -53,11 +53,13 @@ const GlobalStyle = createGlobalStyle`
     overflow-x: hidden;
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
-    background-color: var(--navy);
+    background-color: var(--ground);
     color: var(--slate);
     font-family: var(--font-sans);
     font-size: var(--fz-xl);
-    line-height: 1.3;
+    font-weight: 300;
+    line-height: 1.75;
+    font-feature-settings: 'ss01' on, 'cv11' on;
 
     @media (max-width: 480px) {
       font-size: var(--fz-lg);
@@ -75,7 +77,7 @@ const GlobalStyle = createGlobalStyle`
       }
 
       #content > * {
-        filter: blur(5px) brightness(0.7);
+        filter: blur(6px) brightness(1.02);
         transition: var(--transition);
         pointer-events: none;
         user-select: none;
@@ -124,7 +126,7 @@ const GlobalStyle = createGlobalStyle`
 
   section {
     margin: 0 auto;
-    padding: 100px 0;
+    padding: 140px 0;
     max-width: 1000px;
 
     @media (max-width: 768px) {
@@ -143,46 +145,31 @@ const GlobalStyle = createGlobalStyle`
   h5,
   h6 {
     margin: 0 0 10px 0;
-    font-weight: 600;
-    color: var(--lightest-slate);
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
   }
 
   .big-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 80px);
+    font-size: clamp(36px, 6vw, 64px);
   }
 
   .medium-heading {
     margin: 0;
-    font-size: clamp(40px, 8vw, 60px);
+    font-size: clamp(32px, 5vw, 48px);
   }
 
   .numbered-heading {
     display: flex;
     align-items: center;
     position: relative;
-    margin: 10px 0 40px;
+    margin: 10px 0 56px;
     width: 100%;
-    font-size: clamp(26px, 5vw, var(--fz-heading));
+    font-size: clamp(26px, 4vw, var(--fz-heading));
     white-space: nowrap;
-
-    &:before {
-      position: relative;
-      bottom: 4px;
-      counter-increment: section;
-      content: '0' counter(section) '.';
-      margin-right: 10px;
-      color: var(--green);
-      font-family: var(--font-mono);
-      font-size: clamp(var(--fz-md), 3vw, var(--fz-xl));
-      font-weight: 400;
-
-      @media (max-width: 480px) {
-        margin-bottom: -3px;
-        margin-right: 5px;
-      }
-    }
 
     &:after {
       content: '';
@@ -191,8 +178,8 @@ const GlobalStyle = createGlobalStyle`
       top: -5px;
       width: 300px;
       height: 1px;
-      margin-left: 20px;
-      background-color: var(--lightest-navy);
+      margin-left: 28px;
+      background-color: var(--hairline-strong);
 
       @media (max-width: 1080px) {
         width: 200px;
@@ -270,7 +257,8 @@ const GlobalStyle = createGlobalStyle`
   }
 
   p {
-    margin: 0 0 15px 0;
+    margin: 0 0 22px 0;
+    max-width: 64ch;
 
     &:last-child,
     &:last-of-type {
@@ -301,17 +289,20 @@ const GlobalStyle = createGlobalStyle`
         padding-left: 30px;
         margin-bottom: 10px;
         &:before {
-          content: '▹';
+          content: '';
           position: absolute;
-          left: 0;
-          color: var(--green);
+          left: 4px;
+          top: 0.85em;
+          width: 10px;
+          height: 1px;
+          background-color: var(--ink);
         }
       }
     }
   }
 
   blockquote {
-    border-left-color: var(--green);
+    border-left-color: var(--hairline-strong);
     border-left-style: solid;
     border-left-width: 1px;
     margin-left: 0px;
@@ -367,14 +358,15 @@ const GlobalStyle = createGlobalStyle`
   }
 
   .overline {
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: var(--fz-md);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fz-sm);
     font-weight: 400;
+    letter-spacing: 0.04em;
   }
 
   .subtitle {
-    color: var(--green);
+    color: var(--muted);
     margin: 0 0 20px 0;
     font-size: var(--fz-md);
     font-family: var(--font-mono);
@@ -414,6 +406,16 @@ const GlobalStyle = createGlobalStyle`
       text-transform: uppercase;
       letter-spacing: 0.1em;
     }
+  }
+
+  .node-dot {
+    display: inline-block;
+    width: 0.2em;
+    height: 0.2em;
+    margin-left: 0.06em;
+    border-radius: 50%;
+    background-color: var(--accent);
+    vertical-align: 0.04em;
   }
 
   .gatsby-image-outer-wrapper {

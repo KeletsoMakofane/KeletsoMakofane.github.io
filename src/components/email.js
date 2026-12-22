@@ -16,16 +16,16 @@ const StyledLinkWrapper = styled.div`
     width: 1px;
     height: 90px;
     margin: 0 auto;
-    background-color: var(--light-slate);
+    background-color: var(--hairline-strong);
   }
 
   a {
     margin: 20px auto;
     padding: 10px;
-    font-family: var(--font-mono);
-    font-size: var(--fz-xxs);
+    font-family: var(--font-sans);
+    font-size: var(--fz-xs);
     line-height: var(--fz-lg);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     writing-mode: vertical-rl;
 
     &:hover,

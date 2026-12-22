@@ -99,7 +99,7 @@ const StyledSidebar = styled.aside`
     height: 100vh;
     outline: 0;
     background-color: var(--light-navy);
-    box-shadow: -10px 0px 30px -15px var(--navy-shadow);
+    box-shadow: -1px 0 0 var(--hairline);
     z-index: 9;
     transform: translateX(${props => (props.menuOpen ? 0 : 100)}vw);
     visibility: ${props => (props.menuOpen ? 'visible' : 'hidden')};
@@ -111,7 +111,8 @@ const StyledSidebar = styled.aside`
     width: 100%;
     flex-direction: column;
     color: var(--lightest-slate);
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
+    font-weight: 300;
     text-align: center;
   }
 
@@ -132,11 +133,7 @@ const StyledSidebar = styled.aside`
       }
 
       &:before {
-        content: '0' counter(item) '.';
-        display: block;
-        margin-bottom: 5px;
-        color: var(--green);
-        font-size: var(--fz-sm);
+        display: none;
       }
     }
 
@@ -267,7 +264,7 @@ const Menu = () => {
             )}
 
             <a href="/resume.pdf" className="resume-link">
-              My CV
+              CV
             </a>
           </nav>
         </StyledSidebar>

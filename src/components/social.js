@@ -19,7 +19,7 @@ const StyledSocialList = styled.ul`
     width: 1px;
     height: 90px;
     margin: 0 auto;
-    background-color: var(--light-slate);
+    background-color: var(--hairline-strong);
   }
 
   li {
@@ -36,8 +36,9 @@ const StyledSocialList = styled.ul`
       }
 
       svg {
-        width: 20px;
-        height: 20px;
+        width: 19px;
+        height: 19px;
+        stroke-width: 1.4;
       }
     }
   }
@@ -47,9 +48,9 @@ const Social = ({ isHome }) => (
   <Side isHome={isHome} orientation="left">
     <StyledSocialList>
       {socialMedia &&
-        socialMedia.map(({ url, name }, i) => (
+        socialMedia.map(({ url, name, label }, i) => (
           <li key={i}>
-            <a href={url} aria-label={name} target="_blank" rel="noreferrer">
+            <a href={url} aria-label={label || name} title={label || name} target="_blank" rel="noreferrer">
               <Icon name={name} />
             </a>
           </li>

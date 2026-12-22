@@ -19,16 +19,17 @@ const StyledProjectsGrid = styled.ul`
 const StyledProject = styled.li`
   position: relative;
   display: grid;
-  grid-gap: 10px;
+  grid-gap: 10px 56px;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
 
   @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.boxShadow};
+    grid-template-columns: minmax(0, 1fr);
+    grid-gap: 0;
   }
 
   &:not(:last-of-type) {
-    margin-bottom: 100px;
+    margin-bottom: 140px;
 
     @media (max-width: 768px) {
       margin-bottom: 70px;
@@ -42,22 +43,14 @@ const StyledProject = styled.li`
   &:nth-of-type(odd) {
     .project-content {
       grid-column: 7 / -1;
-      text-align: right;
-
-      @media (max-width: 1080px) {
-        grid-column: 5 / -1;
-      }
+      text-align: left;
       @media (max-width: 768px) {
         grid-column: 1 / -1;
-        padding: 40px 40px 30px;
-        text-align: left;
-      }
-      @media (max-width: 480px) {
-        padding: 25px 25px 20px;
+        padding: 0;
       }
     }
     .project-tech-list {
-      justify-content: flex-end;
+      justify-content: flex-start;
 
       @media (max-width: 768px) {
         justify-content: flex-start;
@@ -72,9 +65,9 @@ const StyledProject = styled.li`
       }
     }
     .project-links {
-      justify-content: flex-end;
-      margin-left: 0;
-      margin-right: -10px;
+      justify-content: flex-start;
+      margin-left: -10px;
+      margin-right: 0;
 
       @media (max-width: 768px) {
         justify-content: flex-start;
@@ -83,7 +76,7 @@ const StyledProject = styled.li`
       }
     }
     .project-image {
-      grid-column: 1 / 8;
+      grid-column: 1 / 7;
 
       @media (max-width: 768px) {
         grid-column: 1 / -1;
@@ -96,80 +89,44 @@ const StyledProject = styled.li`
     grid-column: 1 / 7;
     grid-row: 1 / -1;
 
-    @media (max-width: 1080px) {
-      grid-column: 1 / 9;
-    }
-
     @media (max-width: 768px) {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
       grid-column: 1 / -1;
-      padding: 40px 40px 30px;
-      z-index: 5;
-    }
-
-    @media (max-width: 480px) {
-      padding: 30px 25px 20px;
+      grid-row: auto;
+      padding: 0;
     }
   }
 
   .project-overline {
-    margin: 10px 0;
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: var(--fz-xs);
+    margin: 10px 0 14px;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fz-sm);
     font-weight: 400;
+    letter-spacing: 0.04em;
   }
 
   .project-title {
-    color: var(--lightest-slate);
-    font-size: clamp(24px, 5vw, 28px);
+    color: var(--ink);
+    font-size: clamp(24px, 3.4vw, 30px);
+    font-weight: 300;
 
     @media (min-width: 768px) {
       margin: 0 0 20px;
     }
 
-    @media (max-width: 768px) {
-      color: var(--white);
-
-      a {
-        position: static;
-
-        &:before {
-          content: '';
-          display: block;
-          position: absolute;
-          z-index: 0;
-          width: 100%;
-          height: 100%;
-          top: 0;
-          left: 0;
-        }
-      }
+    a:hover,
+    a:focus {
+      color: var(--ink);
+      opacity: 0.7;
     }
   }
 
   .project-description {
-    ${({ theme }) => theme.mixins.boxShadow};
     position: relative;
     z-index: 2;
-    padding: 25px;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-    color: var(--light-slate);
+    padding: 0;
+    color: var(--slate);
     font-size: var(--fz-lg);
-
-    @media (max-width: 768px) {
-      padding: 20px 0;
-      background-color: transparent;
-      box-shadow: none;
-
-      &:hover {
-        box-shadow: none;
-      }
-    }
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
@@ -187,9 +144,9 @@ const StyledProject = styled.li`
 
     li {
       margin: 0 20px 5px 0;
-      color: var(--light-slate);
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: var(--fz-sm);
       white-space: nowrap;
     }
 
@@ -198,7 +155,7 @@ const StyledProject = styled.li`
 
       li {
         margin: 0 10px 5px 0;
-        color: var(--lightest-slate);
+        color: var(--muted);
       }
     }
   }
@@ -209,7 +166,7 @@ const StyledProject = styled.li`
     position: relative;
     margin-top: 10px;
     margin-left: -10px;
-    color: var(--lightest-slate);
+    color: var(--ink);
 
     a {
       ${({ theme }) => theme.mixins.flexCenter};
@@ -231,64 +188,39 @@ const StyledProject = styled.li`
   }
 
   .project-image {
-    ${({ theme }) => theme.mixins.boxShadow};
-    grid-column: 6 / -1;
+    grid-column: 7 / -1;
     grid-row: 1 / -1;
     position: relative;
     z-index: 1;
 
     @media (max-width: 768px) {
       grid-column: 1 / -1;
-      height: 100%;
-      opacity: 0.25;
+      grid-row: auto;
+      order: -1;
+      margin-bottom: 28px;
     }
 
     a {
+      display: block;
       width: 100%;
-      height: 100%;
-      background-color: var(--green);
-      border-radius: var(--border-radius);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      background-color: #ffffff;
       vertical-align: middle;
 
-      &:hover,
-      &:focus {
-        background: transparent;
-        outline: 0;
-
-        &:before,
-        .img {
-          background: transparent;
-          filter: none;
-        }
-      }
-
-      &:before {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        transition: var(--transition);
-        background-color: var(--navy);
-        mix-blend-mode: screen;
+      &:hover .img,
+      &:focus .img {
+        filter: grayscale(0%);
+        opacity: 1;
       }
     }
 
     .img {
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
-
-      @media (max-width: 768px) {
-        object-fit: cover;
-        width: auto;
-        height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(80%);
-      }
+      display: block;
+      filter: grayscale(100%);
+      opacity: 0.92;
+      transition: var(--transition);
     }
   }
 `;
@@ -351,7 +283,7 @@ const Featured = () => {
               <StyledProject key={i} ref={el => (revealProjects.current[i] = el)}>
                 <div className="project-content">
                   <div>
-                    <p className="project-overline">Featured Project</p>
+                    <p className="project-overline">Featured project</p>
 
                     <h3 className="project-title">
                       <a href={external}>{title}</a>

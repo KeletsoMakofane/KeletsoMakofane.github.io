@@ -1,13 +1,21 @@
 module.exports = {
   email: 'keletso.makofane@gmail.com',
 
+  // Graphite: link to Ctrl+F, Bluesky and LinkedIn, and nothing else.
   socialMedia: [
     {
-      name: 'GitHub',
-      url: 'https://github.com/KeletsoMakofane',
+      name: 'CtrlF',
+      label: 'Ctrl+F',
+      url: 'https://controlf.consulting',
+    },
+    {
+      name: 'Bluesky',
+      label: 'Bluesky',
+      url: 'https://bsky.app/profile/keletso.bsky.social',
     },
     {
       name: 'Linkedin',
+      label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/keletsom',
     },
   ],
@@ -32,9 +40,9 @@ module.exports = {
   ],
 
   colors: {
-    green: '#64ffda',
-    navy: '#0a192f',
-    darkNavy: '#020c1b',
+    green: '#17171a',
+    navy: '#f7f6f3',
+    darkNavy: '#f7f6f3',
   },
 
   srConfig: (delay = 200, viewFactor = 0.25) => ({

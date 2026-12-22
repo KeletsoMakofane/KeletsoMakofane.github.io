@@ -16,10 +16,11 @@ const StyledContactSection = styled.section`
   .overline {
     display: block;
     margin-bottom: 20px;
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: var(--fz-md);
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--fz-sm);
     font-weight: 400;
+    letter-spacing: 0.04em;
 
     &:before {
       bottom: 0;
@@ -32,7 +33,12 @@ const StyledContactSection = styled.section`
   }
 
   .title {
-    font-size: clamp(40px, 5vw, 60px);
+    font-size: clamp(34px, 4.6vw, 52px);
+    font-weight: 300;
+  }
+
+  p {
+    margin: 28px auto 0;
   }
 
   .email-link {
@@ -55,16 +61,18 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
+      <h2 className="overline">What’s next</h2>
 
-      <h2 className="title">Get In Touch</h2>
+      <h2 className="title">
+        Get in touch
+      </h2>
 
       <p>
         As always, open to collaborations involving social networks, causal inference, and HIV research. Please contact me if you think we might have common interests!
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>
-        Email Me
+        Email me
       </a>
     </StyledContactSection>
   );
