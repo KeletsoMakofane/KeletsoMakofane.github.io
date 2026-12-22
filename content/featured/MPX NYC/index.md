@@ -1,7 +1,7 @@
 ---
 date: '6'
 title: 'Responding to MPOX'
-cover: './mpxnyc_banner.png'
+cover: './mpxnyc_report.png'
 external: 'https://www.mpxresponse.org'
 tech:
   - 

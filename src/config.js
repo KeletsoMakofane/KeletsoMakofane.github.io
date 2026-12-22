@@ -1,5 +1,5 @@
 module.exports = {
-  email: 'keletso.makofane@gmail.com',
+  email: 'keletso@controlf.consulting',
 
   // Graphite: link to Ctrl+F, Bluesky and LinkedIn, and nothing else.
   socialMedia: [

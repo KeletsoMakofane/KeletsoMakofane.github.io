@@ -211,15 +211,13 @@ const StyledProject = styled.li`
 
       &:hover .img,
       &:focus .img {
-        filter: grayscale(0%);
-        opacity: 1;
+        opacity: 0.85;
       }
     }
 
     .img {
       display: block;
-      filter: grayscale(100%);
-      opacity: 0.92;
+      opacity: 1;
       transition: var(--transition);
     }
   }
