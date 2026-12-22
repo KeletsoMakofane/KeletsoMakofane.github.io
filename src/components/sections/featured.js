@@ -202,6 +202,7 @@ const StyledProject = styled.li`
 
     a {
       display: block;
+      position: relative;
       width: 100%;
       overflow: hidden;
       border: 1px solid var(--hairline);
@@ -209,15 +210,25 @@ const StyledProject = styled.li`
       background-color: #ffffff;
       vertical-align: middle;
 
-      &:hover .img,
-      &:focus .img {
-        opacity: 0.85;
+      &:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background-color: rgba(247, 246, 243, 0.28);
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      &:hover:after,
+      &:focus:after {
+        background-color: rgba(247, 246, 243, 0.08);
       }
     }
 
     .img {
       display: block;
-      opacity: 1;
+      filter: grayscale(100%) contrast(0.92);
       transition: var(--transition);
     }
   }
